@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body,html,#player{margin:0;width:100%;height:100%;background:#101116;border:0;overflow:hidden;color:white;font:14px "Segoe UI"}</style></head>
+<body><div id="player">Loading YouTube…</div>
+<script>
+const send=s=>window.chrome.webview.postMessage(s);
+const q=new URLSearchParams(location.search),id=q.get('id'),check=q.has('check');
+let player,tick,played=0,last=0,started=false,done=false;
+window.chrome.webview.addEventListener("message",event=>{if(event.data==="play"&&!check&&!done)player.playVideo()});
+function stop(){
+ if(done)return;done=true;clearInterval(tick);player.stopVideo();send('end');
+}
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('player',{width:'100%',height:'100%',videoId:id,
+ playerVars:{origin:location.origin,playsinline:1,fs:0,rel:0,autoplay:0},
+ events:{
+ onReady:()=>{if(check){player.mute();player.cueVideoById(id);return}
+ player.setVolume(30);send("ready")},
+ onAutoplayBlocked:()=>send('click'),
+ onError:e=>send('error '+e.data),
+ onStateChange:e=>{
+ if(check){if(e.data===5)send('cued');return}
+ if(done)return;
+ if(last){played+=performance.now()-last;last=0}
+ clearInterval(tick);
+ if(e.data===0){stop();return}
+ if(e.data===1){
+ if(!started){started=true;let d=player.getDuration();if(d>40&&d<86400)player.seekTo(Math.floor(d/4),true)}
+ last=performance.now();send('playing');
+ tick=setInterval(()=>{let t=played+performance.now()-last;if(t>=30000)stop();else send('left '+Math.ceil((30000-t)/1000))},100)
+ }else if(e.data===2)send('paused');
+ }
+ }});
+}
+</script><script src="https://www.youtube.com/iframe_api"></script></body></html>
+

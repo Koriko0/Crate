@@ -1,0 +1,10 @@
+/build/
+/check-*/
+*.crate
+*.bak
+*.index
+*.tmp
+*.zip
+*.txt
+!Guide.txt
+!Sample.txt

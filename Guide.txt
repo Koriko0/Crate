@@ -1,0 +1,92 @@
+CRATE   /   Windows x64
+
+GET STARTED
+Extract the entire ZIP to a folder on your computer, then run Crate.exe.
+Keep the DLL files and player folder beside the app. Crate uses the Windows
+.NET Framework 4.8 and Microsoft Edge WebView2 Runtime. If a runtime is
+missing, install it from Microsoft. The app is unsigned.
+
+MAKE A SONG LIST
+
+Option 1  |  Use Notepad
+
+1. Open Sample.txt in Notepad and choose File > Save As. Save a copy
+   called My Songs.txt with UTF-8 encoding.
+2. Replace the sample tracks with your own, one song per line. Put a
+   space on each side of the hyphen. For example
+
+       North Pier Trio - Saltwater
+       Lantern Arcade - Midnight Circuit
+
+   For artwork and previews, you can instead paste individual YouTube
+   or YouTube Music video links, one per line. A link to a whole playlist
+   will not import all its songs.
+3. Save the file and drag it into Crate.
+
+Option 2  |  Format an existing playlist with ChatGPT
+
+Upload a playlist export (such as a CSV or TXT file) to ChatGPT, or paste
+the track list into the chat. Remove any private account details first.
+Copy this prompt into the same chat.
+
+    Convert my playlist into a UTF-8 plain text file called My Songs.txt
+    for Crate. Keep the original order and version names, including live
+    and remix labels. Use one song per line without numbering, headings,
+    bullets or blank lines.
+
+    If a track has a YouTube or YouTube Music video link, use this format
+    Song title - Artist - URL
+
+    If only the video link is available, put it on a line by itself.
+    For tracks without a YouTube link, use this format
+    Artist - Song title
+
+    Only use links already in my list. Never guess a link, title or artist.
+    Report incomplete entries separately in chat, outside the TXT file.
+    If you cannot create a file, give me the song lines in one code block.
+
+Download the TXT file, or copy the song lines into Notepad and save as
+My Songs.txt using UTF-8. Drag it into Crate. Check the song count and
+preview before creating your project.
+
+CREATE A PROJECT
+Drag one or more TXT files into the window, or choose New project (Ctrl+N).
+Each import creates a separate project. Selecting multiple files combines
+their songs into one queue. Try the included Sample.txt for a quick tour.
+
+Use one track per line. Save text as UTF-8. Supported formats include
+
+    Artist - Song title
+    Song title - Artist - YouTube or YouTube Music video URL
+    A YouTube or YouTube Music video URL on its own
+
+Check the preview and use Swap title and artist if needed. Duplicate video
+links and duplicate text entries are skipped. Review unreadable line numbers
+before proceeding. Select Create project and choose a new .crate filename
+in a writable folder. Your source TXT files stay unchanged.
+
+SORT AND RESUME
+Create a playlist, then drag the album cover onto it. The button above the
+cover repeats the last placement. Skip rotates the queue. Ctrl+Z undoes
+up to 50 recent changes. Click a playlist to manage its songs.
+
+Crate saves after each change. Open a .crate file with Open project (Ctrl+O)
+or drop it into the window. Projects returns you to the recent projects list.
+The .crate file includes the track list, playlists and undo history. Back it
+up to keep your work. A .bak file stores the previous save. To recover,
+copy that backup to a new filename ending in .crate and open the copy.
+
+SOUNDIIZ
+Use Playlists folder for the live TXT files, one per playlist beside the
+project. Changes in Crate update these files. Use Export TXT for a separate
+snapshot. Import a playlist TXT into Soundiiz to transfer it to your service.
+
+ARTWORK AND PLAYBACK
+Sorting text-only songs works offline. Use Replace to find a YouTube version
+for artwork and a 30-second preview. YouTube links require internet access
+for metadata, artwork and embedded playback. Not all videos allow previews.
+YouTube may show the uploader as the artist. Check it when replacing a song.
+
+SHARING
+Share the original ZIP. Projects, backups and exported lists contain personal
+music data. The recent list and media cache stay in your Windows user profile.
