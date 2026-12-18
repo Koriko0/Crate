@@ -27,7 +27,7 @@ partial class Sorter
             enc.Save(f);
     }
 
-    void ProjectChecks()
+    async void ProjectChecks()
     {
         if (ran)
             return;
@@ -39,6 +39,47 @@ partial class Sorter
         {
             Home();
             Capture("welcome.png");
+            if (
+                PlaylistId("https://music.youtube.com/watch?v=abcdefghijk&list=PLabcd12345&x=1")
+                    != "PLabcd12345"
+                || PlaylistId("https://youtube.com.example.com/playlist?list=PLabcd12345") != null
+                || PlaylistId("https://www.youtube.com/watch?v=abcdefghijk") != null
+            )
+                throw new Exception("Playlist links");
+            if (File.Exists("fixture.txt"))
+            {
+                var v = new Microsoft.Web.WebView2.Wpf.WebView2 { Width = 450, Height = 260 };
+                home.Children.Add(v);
+                try
+                {
+                    var ids = await ReadPlaylist(
+                        v,
+                        PlaylistId(File.ReadAllText("fixture.txt")),
+                        System.Threading.CancellationToken.None
+                    );
+                    File.WriteAllLines(Path.Combine(dir, "ids.txt"), ids);
+                    var keys = ids.Distinct().Take(12).ToArray();
+                    var source = await FetchLines(
+                        keys,
+                        n => { },
+                        System.Threading.CancellationToken.None
+                    );
+                    var loaded = ParseText(source, false);
+                    if (
+                        !loaded.Tracks.Select(t => t.Id).SequenceEqual(keys)
+                        || loaded.Tracks.All(t => t.LinkOnly)
+                    )
+                        throw new Exception("Failed metadata roundtrip");
+                    File.WriteAllLines(Path.Combine(dir, "source.txt"), source);
+                    ImportDialog(source, "YouTube playlist", true);
+                    File.Copy(Path.Combine(dir, "import.png"), Path.Combine(dir, "online.png"));
+                }
+                finally
+                {
+                    v.Dispose();
+                    home.Children.Remove(v);
+                }
+            }
 
             var file1 = Path.Combine(dir, "List 1.txt");
             var file2 = Path.Combine(dir, "List 2.txt");

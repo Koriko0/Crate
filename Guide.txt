@@ -6,6 +6,20 @@ Keep the DLL files and player folder beside the app. Crate uses the Windows
 .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. If a runtime is
 missing, install it from Microsoft. The app is unsigned.
 
+IMPORT A PLAYLIST LINK
+Copy a public or unlisted YouTube or YouTube Music playlist link. Paste it
+on the Projects screen and select Import playlist. No API key is needed.
+This sends playlist and video IDs to YouTube and requires internet access.
+
+Compare the number of entries returned with YouTube before continuing.
+The embedded player may return a partial list, especially at 200 entries.
+If tracks are missing, import a complete TXT list instead. Private playlists
+and generated Mixes are unsupported.
+
+Crate keeps the first instance of each video. Tracks with missing details
+stay in the list as links. Save report lets you review these separately.
+Select Review tracks, then Save source TXT or Create project.
+
 MAKE A SONG LIST
 
 Option 1  |  Use Notepad
@@ -19,8 +33,7 @@ Option 1  |  Use Notepad
        Lantern Arcade - Midnight Circuit
 
    For artwork and previews, you can instead paste individual YouTube
-   or YouTube Music video links, one per line. A link to a whole playlist
-   will not import all its songs.
+   or YouTube Music video links, one per line. Paste whole playlist links in the Projects screen instead.
 3. Save the file and drag it into Crate.
 
 Option 2  |  Format an existing playlist with ChatGPT
@@ -50,7 +63,7 @@ My Songs.txt using UTF-8. Drag it into Crate. Check the song count and
 preview before creating your project.
 
 CREATE A PROJECT
-Drag one or more TXT files into the window, or choose New project (Ctrl+N).
+Drag one or more TXT files into the window, or choose Import TXT (Ctrl+N).
 Each import creates a separate project. Selecting multiple files combines
 their songs into one queue. Try the included Sample.txt for a quick tour.
 

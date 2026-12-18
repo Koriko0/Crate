@@ -1,22 +1,33 @@
 # Crate • Playlist organiser for Windows
 
-Turn one long song list into playlists for the drive home, the gym, a quiet evening or anything else. Drag the current song onto a playlist and the next track appears. Crate saves your place and keeps a separate text file for each playlist.
+Paste a **YouTube or YouTube Music playlist link** and organise your songs into colour-coded playlists. Drag a track onto a playlist to move straight to the next song. Crate saves your place and keeps a separate TXT file for each playlist.
 
 **[Download Crate for Windows x64](https://github.com/Koriko0/Crate/releases/latest/download/Crate-Windows.zip)** · [User guide](Guide.txt) · [Sample list](Sample.txt) · [Releases](https://github.com/Koriko0/Crate/releases)
 
-![Crate organising a fictional list into ten colour-coded playlists](Crate.png)
+## Import a playlist by link
 
-## Organise your first playlist
+1. Extract the Windows ZIP and open **Crate.exe**. Keep the DLLs and player folder alongside it.
+2. Copy the share link for a **public or unlisted** YouTube or YouTube Music playlist. Paste it into Crate and select **Import playlist**. No API key is needed.
+3. Compare the entry count with YouTube. Crate removes duplicate video IDs and keeps tracks with missing details as links. **Save report** lists those links when available.
+4. Select **Review tracks**. Choose **Save source TXT** for a reusable copy or **Create project** to start sorting.
 
-1. Extract the entire ZIP and run **Crate.exe**. Keep the DLLs and player folder alongside it.
-2. Drop in one or more TXT files. Try **Sample.txt** for a quick tour. Check the import preview and save your project.
+> **Check long playlists.** YouTube’s embedded player can return only part of a playlist. In testing, one long list returned 200 entries. Hidden or unavailable tracks may be omitted. If the count is short, import a complete TXT list instead. Private playlists and generated Mixes are unsupported.
+
+![Crate with the playlist URL field, Import playlist button and TXT import option](Import.png)
+
+## Organise your songs
+
+1. Start from a link, drop in one or more TXT files, or open a saved project.
+2. For a quick offline tour, drag **Sample.txt** into Crate and save the project.
 3. Choose **New playlist**, pick a name and border colour, then drag a song to it. Each track belongs to one playlist at a time.
 4. Click the button above the cover to put the next song in the same playlist. **Skip** moves it to the back of the queue. **Ctrl+Z** undoes a change.
 5. Open **Playlists folder** to find your updated TXT files. Use **Export TXT** for a separate snapshot to import into Soundiiz.
 
 Click a playlist to review its songs, rename it, change its colour or send a track back to the queue. Crate groups playlists by border colour. Each project keeps its own progress, playlists and undo history.
 
-## Bring your own music list
+![Crate organising a fictional list into ten colour-coded playlists](Crate.png)
+
+## Import from TXT
 
 Use one track per line in a UTF-8 text file. Crate accepts these formats.
 
@@ -26,7 +37,7 @@ Use one track per line in a UTF-8 text file. Crate accepts these formats.
 
 Text-only sorting works offline. With a supported link, you can see artwork and play a 30-second preview with **Space**. Use **Replace** to find another recording. Some videos restrict embedded playback.
 
-Crate saves locally. Opening linked tracks can send video IDs to YouTube for metadata, artwork and playback. Search uses YouTube in WebView2. Crate does not change your streaming account. Keep your personal project files, backups and exports private.
+Crate saves locally. Importing a playlist or opening linked tracks sends playlist or video IDs to YouTube for metadata, artwork and playback. Search uses YouTube in WebView2. Crate does not change your streaming account. Keep your personal project files, backups and exports private.
 
 ## Requirements
 

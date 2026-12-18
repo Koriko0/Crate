@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body,#player { width:100%;height:100%;margin:0;background:#101116;color:white;font:14px "Segoe UI";overflow:hidden;border:none }</style>
+</head><body><div id="player">Connecting to YouTube…</div>
+<script>
+const list=new URLSearchParams(location.search).get("list");
+let player,last="",stable=0,done=false,problem=0;
+function finish(value) {
+ if(done)return;
+ done=true;
+ window.chrome.webview.postMessage(value);
+}
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player("player",{
+ width:"100%",height:"100%",
+ playerVars:{listType:"playlist",list,origin:location.origin,autoplay:0,playsinline:1,fs:0},
+ events:{onError:e=>{problem=e.data}}
+ });
+}
+setInterval(()=>{
+ if(done||!player||!player.getPlaylist)return;
+ const entries=player.getPlaylist();
+ if(!Array.isArray(entries)||!entries.length)return;
+ const ids=entries.join(",");
+ if(ids!==last){last=ids;stable=0;return}
+ if(++stable>=5)finish("ids:"+ids);
+},300);
+setTimeout(()=>finish(last?"ids:"+last:"error:"+problem),18000);
+</script><script src="https://www.youtube.com/iframe_api"></script></body></html>

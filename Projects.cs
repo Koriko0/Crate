@@ -419,12 +419,12 @@ partial class Sorter
         }
     }
 
-    void ImportDialog(string[] lines, string name)
+    void ImportDialog(string[] lines, string name, bool online = false)
     {
         var win = new Window
         {
             Owner = this,
-            Title = "New project",
+            Title = online ? "Review YouTube import" : "New project",
             Background = B(bg),
             FontFamily = FontFamily,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -456,6 +456,8 @@ partial class Sorter
         Add(g, actions, 6);
         actions.Children.Add(Btn("Cancel", () => win.Close()));
         Import parsed = null;
+        if (online)
+            actions.Children.Add(Btn("Save source TXT…", () => SaveSource(win, lines, name)));
         var create = Btn(
             "Create project…",
             () =>
@@ -468,6 +470,8 @@ partial class Sorter
                     AddExtension = true,
                     OverwritePrompt = false,
                 };
+                if (demoMode)
+                    d.InitialDirectory = dir;
                 if (d.ShowDialog(win) != true)
                     return;
                 try
@@ -516,7 +520,9 @@ partial class Sorter
                     ? "Skipped line numbers   "
                         + string.Join(", ", parsed.Problems)
                         + (parsed.Invalid > 4 ? " …" : "")
-                    : "Tracks without a link can be sorted and linked later with Replace.";
+                : online
+                    ? "YouTube may list channel names as artists. Check the track count before saving."
+                : "Tracks without a link can be sorted and linked later with Replace.";
             create.IsEnabled = parsed.Tracks.Count > 0;
             create.Opacity = create.IsEnabled ? 1 : .4;
         };
@@ -591,9 +597,9 @@ partial class Sorter
         EndPreview(false);
         main.Visibility = Visibility.Collapsed;
         home.Visibility = Visibility.Visible;
-        Title = "Crate  |  Projects";
+        Title = demoMode ? "Crate 1.1 • Playlist import demo" : "Crate  |  Projects";
         home.Children.Clear();
-        var page = Rows(68, 210, 52, -1);
+        var page = Rows(68, 274, 52, -1);
         page.MaxWidth = 790;
         page.Margin = new Thickness(40, 10, 40, 30);
         page.MaxHeight = 680;
@@ -610,7 +616,9 @@ partial class Sorter
                     Margin = new Thickness(1.5, 0, 1.5, 0),
                 }
             );
-        header.Children.Add(T("  Crate", 25, "#FFFFFF", true));
+        header.Children.Add(
+            T(demoMode ? "  Crate   ·   Import demo" : "  Crate", 25, "#FFFFFF", true)
+        );
         Add(page, header, 0);
         if (save != null)
         {
@@ -623,15 +631,16 @@ partial class Sorter
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center,
         };
-        var headline = T("Drop your song list here", 26, "#FFFFFF", true);
+        var headline = T("Import a playlist", 26, "#FFFFFF", true);
         headline.HorizontalAlignment = HorizontalAlignment.Center;
         intro.Children.Add(headline);
-        var sub = T("Start with a TXT file or resume a saved .crate project.", 15, dim);
+        var sub = T("Paste a public or unlisted YouTube or YouTube Music playlist link.", 15, dim);
         sub.Margin = new Thickness(0, 8, 0, 24);
         intro.Children.Add(sub);
+        AddUrlInput(intro);
         var actions = Row();
         actions.HorizontalAlignment = HorizontalAlignment.Center;
-        actions.Children.Add(Btn("＋  New project", PickText, true));
+        actions.Children.Add(Btn("Import TXT…", PickText));
         actions.Children.Add(Btn("Open project…", PickProject));
         intro.Children.Add(actions);
         Add(
@@ -711,13 +720,21 @@ partial class Sorter
     [STAThread]
     static void Main(string[] args)
     {
-        arguments = args;
+        demoMode = args.Length == 1 && args[0] == "--demo";
+        arguments = demoMode ? new string[0] : args;
         dir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "CrateMusic",
             "Desktop"
         );
-        using (var mutex = new Mutex(false, "Local\\CrateMusicDesktop"))
+        if (demoMode)
+            dir = Path.Combine(Path.GetTempPath(), "CrateImport-" + Guid.NewGuid().ToString("N"));
+        using (
+            var mutex = new Mutex(
+                false,
+                demoMode ? "Local\\CrateImportDemo" : "Local\\CrateMusicDesktop"
+            )
+        )
         {
             bool acquired;
             try
